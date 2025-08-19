@@ -1,0 +1,76 @@
+DeviceUserID: camera_1
+DeviceSerialNumber: 'DA149dd96'
+CamType: 0          # mono 0 和 Color 0  需要手动配置
+
+# Camera pixel formats:
+# Mono8, Mono10, Mono12, RGB8packed, BGR8packed, YUV422packed, YUV422_YUYV_packed,
+# BayerRG8, BayerRG10, BayerRG10packed, BayerRG12, BayerRG12packed
+# BayerBG8, BayerBG10, BayerBG10packed, BayerBG12, BayerBG12packed
+# BayerGR8, BayerGR10, BayerGR10packed, BayerGR12, BayerGR12packed
+# BayerGB8, BayerGB10, BayerGB10packed, BayerGB12, BayerGB12packed
+PixelFormat: Mono8
+# Ros supported encodings:
+# rgb8, rgba8, rgb16, rgba16, bgr8, bgra8, bgr16,bgra16, mono8, mono16,
+# bayer_rggb8, bayer_bggr8, bayer_gbrg8, bayer_grbg8, bayer_rggb16, bayer_bggr16,
+# bayer_gbrg16, bayer_grbg16, yuv422
+RosEncoding: mono8
+# Camera parameters
+# true 1 和 false 0
+Width: 2448                     #图像宽度
+Height: 1024                    #图像高度 #2200
+OffsetX: 0                      #X方向偏置
+OffsetY: 800                    #Y方向偏置
+AcquisitionFrameRateEnable: 0   #使能 
+AcquisitionFrameRate: 10        #帧率
+BurstFrameCount: 0
+ExposureAuto: 0
+ExposureUpperLimit: 20000
+ExposureLowerLimit: 100
+ExposureTime: 2000
+GammaEnable: 0
+Gamma: 1
+GainAuto: 0
+Gain: 0
+DigitalShiftEnable: 0
+DigitalShift: 0
+TriggerMode: 0 # 0: off, 1: on
+TriggerSource: 0 # 7: Software, 0: Line 0, 2: Line 2, 4: Counter 0, 9: Action 1, 13: Anyway
+TriggerActivation: 0 # 0: RisingEdge, 1: FallingEdge, 2: LevelHigh, 3: LevelLow
+TriggerDelay: 0
+LineSelector: 0 # 0: Line 0, 1: Line 1, 2: Line 2
+LineDebouncerTime: 50
+
+# Binning
+BinningSelector: 0 # Region0
+BinningHorizontal: 1 # 1, 2 or 4
+BinningVertical: 1 # 1, 2 or 4
+
+SaturationEnable: 0
+Saturation: 128
+BalanceWhiteAuto: 0
+BalanceRatio_R: 1120
+BalanceRatio_G: 1024
+BalanceRatio_B: 1876
+
+# Camera intrinsics
+# Distortion model (plumb_bob, rational_polynomial, equidistant, fisheye, etc.)
+distortion_model: plumb_bob
+
+# Intrinsic camera matrix K (3x3)
+# | fx  0  cx |
+# |  0 fy  cy |
+# |  0  0   1 |
+K: [1450.0, 0.0, 1224.0, 0.0, 1450.0, 512.0, 0.0, 0.0, 1.0]
+
+# Distortion coefficients D (k1, k2, p1, p2, k3, k4, k5, k6)
+# For plumb_bob model, typically use [k1, k2, p1, p2, k3]
+D: [0.1, -0.2, 0.01, -0.02, 0.05]
+
+# Rectification matrix R (3x3)
+R: [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]
+
+# Projection matrix P (3x4)
+# | fx'  0  cx'  Tx |
+# |  0  fy' cy'  Ty |
+# |  0   0   1   0  |
+P: [1450.0, 0.0, 1224.0, 0.0, 0.0, 1450.0, 512.0, 0.0, 0.0, 0.0, 1.0, 0.0]

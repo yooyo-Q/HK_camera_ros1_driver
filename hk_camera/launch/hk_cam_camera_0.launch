@@ -1,0 +1,4 @@
+<launch>
+    <rosparam file="$(find hk_cam)/config/camera_0.yaml" command="load" ns="camera_0"/>
+    <node pkg="hk_cam" type="hk_cam_node" name="camera_0" respawn="true" output="screen" /> 
+</launch>

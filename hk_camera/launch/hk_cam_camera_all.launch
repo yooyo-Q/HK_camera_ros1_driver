@@ -1,0 +1,4 @@
+<launch>
+    <include file="$(find hk_cam)/launch/hk_cam_camera_0.launch" />
+    <include file="$(find hk_cam)/launch/hk_cam_camera_1.launch" />
+</launch>

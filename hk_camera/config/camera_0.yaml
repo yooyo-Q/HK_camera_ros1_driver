@@ -1,0 +1,79 @@
+DeviceUserID: camera_0          #camera_name
+DeviceSerialNumber: 'L4dd487110' #相机机身标签或者MVS中读取
+CamType: 1                      #黑白相机mono 0 和 彩色相机 Color 1  需要手动配置
+
+# Camera pixel formats:
+# Mono8, Mono10, Mono12, RGB8packed, BGR8packed, YUV422packed, YUV422_YUYV_packed,
+# BayerRG8, BayerRG10, BayerRG10packed, BayerRG12, BayerRG12packed
+# BayerBG8, BayerBG10, BayerBG10packed, BayerBG12, BayerBG12packed
+# BayerGR8, BayerGR10, BayerGR10packed, BayerGR12, BayerGR12packed
+# BayerGB8, BayerGB10, BayerGB10packed, BayerGB12, BayerGB12packed
+PixelFormat: BayerRG8              #看用户需要什么格式，常见的mono8 bayer8
+# Ros supported encodings:
+# rgb8, rgba8, rgb16, rgba16, bgr8, bgra8, bgr16,bgra16, mono8, mono16,
+# bayer_rggb8, bayer_bggr8, bayer_gbrg8, bayer_grbg8, bayer_rggb16, bayer_bggr16,
+# bayer_gbrg16, bayer_grbg16, yuv422
+RosEncoding: bayer_rggb8
+# Camera parameters
+# true 1 和 false 0
+Width: 2048                     #图像宽度
+Height: 1536                    #图像高度 #2200
+OffsetX: 0                      #X方向偏置
+OffsetY: 0                      #Y方向偏置
+AcquisitionFrameRateEnable: 0   #使能 
+AcquisitionFrameRate: 10        #帧率
+BurstFrameCount: 0
+ExposureAuto: 1                 #自动曝光开关 0:off 1:on
+AutoExposureTimeUpperLimit : 20000
+AutoExposureTimeLowerLimit : 100
+ExposureTime: 12000              #曝光
+GammaEnable: 0
+Gamma: 0
+GainAuto: 2                     #自动增益开关 0:off 1:on 2:连续
+Gain: 0                         #增益
+DigitalShiftEnable: 0
+DigitalShift: 0
+
+#Trigger In
+TriggerMode: 0              # 0: off, 1: on
+TriggerSource: 0            # 7: Software, 0: Line 0, 2: Line 2, 4: Counter 0, 9: Action 1, 13: Anyway
+TriggerActivation: 0        # 0: RisingEdge, 1: FallingEdge, 2: LevelHigh, 3: LevelLow
+TriggerDelay: 0             # 触发延时
+LineSelector: 0             # 0: Line 0, 1: Line 1, 2: Line 2
+LineDebouncerTime: 50
+
+# Binning
+BinningSelector: 0 # Region0
+BinningHorizontal: 1 # 1, 2 or 4
+BinningVertical: 1 # 1, 2 or 4
+
+#Color Camera
+SaturationEnable: 0
+Saturation: 128
+BalanceWhiteAuto: 0
+BalanceRatio_R: 1120
+BalanceRatio_G: 1024
+BalanceRatio_B: 1876
+
+# Camera intrinsics
+# Distortion model (plumb_bob, rational_polynomial, equidistant, fisheye, etc.)
+distortion_model: plumb_bob
+
+# Intrinsic camera matrix K (3x3)
+# | fx  0  cx |
+# |  0 fy  cy |
+# |  0  0   1 |
+K: [1731.12396578888, 0.0, 1018.45495093063, 0.0, 1740.63427563753, 789.927838202278, 0.0, 0.0, 1.0]
+
+# Distortion coefficients D (k1, k2, p1, p2, k3, k4, k5, k6)
+# For plumb_bob model, typically use [k1, k2, p1, p2, k3]
+D: [-0.066265917956517, 0.024784663550532, 0.0, 0.0, 0.0]  # 沿用之前提供的径向畸变系数
+
+# Rectification matrix R (3x3)
+R: [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]
+
+# Projection matrix P (3x4)
+# | fx'  0  cx'  Tx |
+# |  0  fy' cy'  Ty |
+# |  0   0   1   0  |
+P: [1731.12396578888, 0.0, 1018.45495093063, 0.0, 0.0, 1740.63427563753, 789.927838202278, 0.0, 0.0, 0.0, 1.0, 0.0]
