@@ -1,4 +1,4 @@
-#### 海康维视工业摄像头驱动
+#### 海康机器人工业摄像头驱动
 该Demo是基于ROS1进行开发的海康工业摄像头调用驱动，并实时输出发布的ROS图像消息topic
 支持mono8、BGR等输出，如果需要支持格式，请自行修改bool GrabImage(sensor_msgs::Image* msg,sensor_msgs::CameraInfo *cam_msg);
 ### SDK安装
